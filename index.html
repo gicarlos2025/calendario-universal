@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="pt_BR">
+
+<meta property="og:title"
+      content="Calendário Universal">
+
+<meta property="og:description"
+      content="Descubra o dia da semana de qualquer data, do ano 1 ao 9999. Simples, rápido e gratuito!">
+
+<meta property="og:url"
+      content="https://gicarlos2025.github.io/calendario-universal/">
+
+<meta property="og:image"
+      content="https://gicarlos2025.github.io/calendario-universal/preview.png">
+
+<meta property="og:image:type"
+      content="image/png">
+
+<meta property="og:image:width"
+      content="1200">
+
+<meta property="og:image:height"
+      content="630">
+
+<meta property="og:site_name"
+      content="Calendário Universal">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123e59"><title>Calendário Universal</title>
+<style>
+:root{--navy:#123e59;--blue:#216b91;--green:#087d65;--mint:#e0f3eb;--bg:#eef5f7;--ink:#183749;--muted:#58717d;--line:#d5e4e8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{background:linear-gradient(120deg,var(--navy),var(--blue),var(--green));color:white;padding:30px 20px}header div,main{max-width:1000px;margin:auto}h1{font-size:clamp(25px,5vw,36px);margin:0 0 6px}header p{margin:0;color:#e2f5f7}main{padding:20px;display:grid;gap:18px;grid-template-columns:1.15fr 1fr}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px #123e5909;min-width:0}h2{font-size:18px;margin:0 0 16px}label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px}.fields{display:grid;grid-template-columns:1fr 1.7fr 1.3fr;gap:9px}input,select,button{font:inherit;border-radius:8px;min-width:0}input,select{width:100%;border:1px solid #a9c4ce;background:white;padding:10px;color:var(--ink)}button{cursor:pointer;border:1px solid transparent;background:var(--green);color:white;font-weight:650;padding:10px 14px}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #39aeb8;outline-offset:2px}.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.secondary{background:#e8f1f5;color:var(--navy);border-color:var(--line)}.result{margin-top:18px;padding:20px;background:linear-gradient(115deg,#e6f1f8,var(--mint));border-radius:12px;border-left:4px solid var(--green)}.result strong{display:block;font-size:clamp(22px,4vw,32px);color:var(--green)}.result p{margin:5px 0;color:var(--navy)}.tag{display:inline-block;font-size:12px;background:white;border-radius:20px;padding:5px 10px;margin-top:6px}.nav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:14px}.nav button{padding:6px 13px;font-size:22px}.nav h2{margin:0;text-align:center;text-transform:capitalize}.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.week span{text-align:center;font-size:11px;font-weight:750;color:var(--blue);padding:8px 0}.days button,.blank{aspect-ratio:1.1;display:grid;place-items:center;padding:0}.days button{background:#f0f6f8;color:var(--ink);font-weight:500}.days button.weekend{color:var(--green)}.days button.today{border:2px solid var(--blue)}.days button.selected{background:var(--green);color:white;font-weight:750}.legend{font-size:12px;color:var(--muted);margin:14px 0 0}.wide{grid-column:1/-1}.calc{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.line b{font-variant-numeric:tabular-nums}.formula{background:var(--navy);color:white;padding:14px;border-radius:9px;margin:16px 0 0;font-weight:600;overflow-wrap:anywhere}.note{font-size:13px;color:var(--muted);line-height:1.6}#error{color:#a12525;min-height:0;margin:8px 0 0;font-size:13px}details summary{cursor:pointer;font-weight:700;color:var(--navy)}table{border-collapse:collapse;width:100%;margin-top:12px;font-size:13px}td,th{padding:7px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--blue)}footer{text-align:center;color:var(--muted);font-size:12px;padding:5px 20px 24px}button:disabled{opacity:.35;cursor:default}@media(max-width:700px){main{grid-template-columns:1fr;padding:12px}.panel{padding:15px}.calc{grid-template-columns:1fr}.wide{grid-column:auto}}@media print{body{background:white}main{display:block}.panel{break-inside:avoid;margin-bottom:12px;box-shadow:none}.actions,.nav button{display:none}header{background:white;color:var(--navy)}header p{color:var(--muted)}}
+</style></head><body>
+<header><div><h1>Calendário Universal</h1><p>Calendário perpétuo · Consulte qualquer data de 0001 a 9999</p></div></header>
+<main><section class="panel"><h2>Consultar uma data</h2><form id="form"><div class="fields"><div><label for="day">Dia</label><input id="day" type="number" min="1" max="31" required></div><div><label for="month">Mês</label><select id="month"></select></div><div><label for="year">Ano</label><input id="year" type="number" min="1" max="9999" required></div></div><div class="actions"><button type="submit">Calcular data</button><button type="button" class="secondary" id="now">Hoje</button><button type="button" class="secondary" id="print">Imprimir</button></div><p id="error" role="alert"></p></form><div class="result" aria-live="polite"><strong id="weekday"></strong><p id="full"></p><span class="tag" id="leap"></span></div><p class="note">O cálculo utiliza o calendário gregoriano proléptico: datas anteriores à sua adoção histórica são projeções matemáticas.</p></section>
+<section class="panel"><div class="nav"><button class="secondary" id="prev" aria-label="Mês anterior">‹</button><h2 id="monthtitle"></h2><button class="secondary" id="next" aria-label="Próximo mês">›</button></div><div class="week" aria-hidden="true"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div><div class="days" id="days"></div><p class="legend">Verde: data selecionada · Contorno azul: hoje</p></section>
+<section class="panel wide"><h2>Memória de cálculo</h2><div class="calc" id="calc"></div><div class="formula" id="formula"></div><p class="note">Some os códigos e divida por 7. O resto identifica o dia da semana: 0 = domingo, 1 = segunda, até 6 = sábado.</p></section>
+<section class="panel wide"><details><summary>Tabelas do calendário perpétuo tradicional</summary><div class="calc"><div><table><thead><tr><th>Mês</th><th>Comum</th><th>Bissexto</th></tr></thead><tbody id="monthcodes"></tbody></table></div><div><table><thead><tr><th>Século (exemplos)</th><th>Código</th></tr></thead><tbody id="centuries"></tbody></table><table><thead><tr><th>Resto</th><th>Dia da semana</th></tr></thead><tbody id="weekcodes"></tbody></table></div></div><p class="note">Os códigos de século repetem-se a cada 400 anos. Um ano é bissexto se for divisível por 4, exceto os divisíveis por 100 que não sejam divisíveis por 400.</p></details></section></main><footer>Calendário Universal · Gian Silva © - 2026</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), months=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'], week=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'], codes=[0,3,3,6,1,4,6,2,5,0,3,5];
+const mod=(a,b)=>((a%b)+b)%b, leap=y=>y%4===0&&(y%100!==0||y%400===0), length=(y,m)=>[31,leap(y)?29:28,31,30,31,30,31,31,30,31,30,31][m-1], century=y=>mod(6-2*(Math.floor(y/100)%4),7), monthcode=(y,m)=>mod(codes[m-1]-(leap(y)&&m<=2?1:0),7);
+function calculate(y,m,d){const a=y%100,q=Math.floor(a/4),c=century(y),mc=monthcode(y,m),sum=d+mc+a+q+c;return {a,q,c,mc,sum,w:mod(sum,7)}}
+const today=new Date();let state={y:today.getFullYear(),m:today.getMonth()+1,d:today.getDate()};
+months.forEach((m,i)=>$('month').add(new Option(m,i+1)));
+function render(){const {y,m,d}=state,r=calculate(y,m,d);$('day').value=d;$('month').value=m;$('year').value=y;$('day').max=length(y,m);$('error').textContent='';$('weekday').textContent=week[r.w];$('full').textContent=`${d} de ${months[m-1].toLowerCase()} de ${String(y).padStart(4,'0')}`;$('leap').textContent=leap(y)?'Ano bissexto · 366 dias':'Ano comum · 365 dias';$('monthtitle').textContent=`${months[m-1]} ${y}`;$('prev').disabled=y===1&&m===1;$('next').disabled=y===9999&&m===12;
+const grid=$('days');grid.replaceChildren();for(let i=0;i<calculate(y,m,1).w;i++){const el=document.createElement('span');el.className='blank';grid.append(el)}for(let n=1;n<=length(y,m);n++){const b=document.createElement('button'),w=calculate(y,m,n).w;b.type='button';b.textContent=n;b.setAttribute('aria-label',`${n} de ${months[m-1]} de ${y}, ${week[w]}`);b.setAttribute('aria-pressed',String(n===d));if(w===0||w===6)b.classList.add('weekend');if(y===today.getFullYear()&&m===today.getMonth()+1&&n===today.getDate())b.classList.add('today');if(n===d)b.classList.add('selected');b.onclick=()=>{state.d=n;render();grid.querySelector('.selected').focus()};grid.append(b)}
+$('calc').replaceChildren();for(const [label,value] of [['Dia do mês',d],['Código do mês',r.mc],['Últimos dois dígitos do ano',r.a],['Parte inteira do ano ÷ 4',r.q],['Código do século',r.c],['Soma',r.sum],['Resto da divisão por 7',r.w],['Dia da semana',week[r.w]]]){const el=document.createElement('div'),s=document.createElement('span'),b=document.createElement('b');el.className='line';s.textContent=label;b.textContent=value;el.append(s,b);$('calc').append(el)}$('formula').textContent=`(${d} + ${r.mc} + ${r.a} + ${r.q} + ${r.c}) mod 7 = ${r.w} → ${week[r.w]}`;}
+$('form').addEventListener('submit',e=>{e.preventDefault();const y=Number($('year').value),m=Number($('month').value),d=Number($('day').value);if(![y,m,d].every(Number.isInteger)||y<1||y>9999||m<1||m>12||d<1||d>length(y,m)){$('error').textContent='Data inválida. Confira o dia, o mês e o ano.';return}state={y,m,d};render()});
+function updateMax(){const y=Number($('year').value),m=Number($('month').value);$('day').max=y>=1&&y<=9999?length(y,m):31;}$('month').addEventListener('change',updateMax);$('year').addEventListener('input',updateMax);
+function move(delta){let y=state.y,m=state.m+delta;if(m===0){m=12;y--}if(m===13){m=1;y++}if(y<1||y>9999)return;state={y,m,d:Math.min(state.d,length(y,m))};render()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('now').onclick=()=>{const t=new Date();state={y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()};render()};$('print').onclick=()=>window.print();
+function row(id,values){const tr=document.createElement('tr');values.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});$(id).append(tr)}months.forEach((m,i)=>row('monthcodes',[m,codes[i],monthcode(2000,i+1)]));for(let y=1600;y<=2300;y+=100)row('centuries',[`${y}–${y+99}`,century(y)]);week.forEach((w,i)=>row('weekcodes',[i,w]));render();
+</script></body></html>
